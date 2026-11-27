@@ -101,7 +101,8 @@ int main() {
           //技巧: 讓深的點v往上dis / 2步 = y，
           //這個點的parent設為x
           //此時的x、y就是答案要的中點兩點
-          //主要是往下不好找，所以改用深的點用parent往上
+          //主要是往下不好找，
+          //所以改用深的點用parent往上
           int y = getK_parent(v, dis / 2);
           int x = getK_parent(y, 1);
           if (x > y) swap(x, y);

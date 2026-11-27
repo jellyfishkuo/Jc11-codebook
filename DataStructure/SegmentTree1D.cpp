@@ -63,5 +63,5 @@ void update(
         update(ql, qr, mid+1, r, i*2+1, c);
     st[i] = pull(i * 2, i * 2 + 1);
 }
-//如果是直接改值而不是加值，query與update中的tag與st的
-//改值從+=改成=
+//如果是直接改值而不是加值，
+//query與update中的tag與st的改值從+=改成=

@@ -21,7 +21,8 @@ long long query(int index, int l, int r, int ql, int qr) {
   long long res = -1;
   if (ql <= mid)
     res=max(res,query(index<<1,l,mid,ql,qr));
-  if (mid < qr) res = max(res,query((index<<1)+1,mid+1,r,ql,qr));
+  if (mid < qr) res = max(res,
+      query((index<<1)+1,mid+1,r,ql,qr));
   return res;
 }
 int main() {

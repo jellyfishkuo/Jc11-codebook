@@ -26,7 +26,8 @@ bool match(int i) {
 //此舉是在通過調整vertex labeling看看
 //能不能產生出新的增廣路
 //(KM的增廣路要求Lx[i] + Ly[j] == W[i][j])
-//在這裡優先從最小的diff調調看，才能保證最大權重匹配
+//在這裡優先從最小的diff調調看，
+//才能保證最大權重匹配
 void update() {
   int diff = 0x3f3f3f3f;
   for (int i = 0; i < n; ++i) {

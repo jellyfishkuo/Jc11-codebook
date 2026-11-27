@@ -30,7 +30,8 @@ set<Node>::iterator split(long long pos) {
 //區間賦值
 void assign(long long l, long long r, long long val) {
     //<注意>
-    //end與begin的順序不能調換，因為end的split可能會改變begin的區間
+    //end與begin的順序不能調換，
+    //因為end的split可能會改變begin的區間
     //因為end可以在原本begin的區間中
     set<Node>::iterator end = split(r + 1), begin = split(l);
     //begin到end全部刪掉

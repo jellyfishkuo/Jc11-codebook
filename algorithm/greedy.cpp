@@ -87,7 +87,7 @@ int main(){
     Line a[30];
     while(t--){
         int n=0;
-        while(cin>>a[n].L>>a[n].R,a[n].L||a[n].R)
+        while(cin>>a[n].L>>a[n].R, a[n].L||a[n].R)
             ++n;
         sort(a,a+n);
         int ans=1,R=a[0].R;
