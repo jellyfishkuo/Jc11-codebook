@@ -1,6 +1,5 @@
-// 以下經過check()後 . 為false，o 為true
-//皆為[l, r]區間
-//.....voooooo 即答案左邊界，符合條件最小的
+// 區間 [l, r]；check(x) 為 false 記 '.'，true 記 'o'
+// .....oooooo 找第一個 o（符合條件的最小值）
 int bsearch(int l, int r) {
   while (l < r) {
     int mid = (l + r) >> 1;
@@ -10,7 +9,7 @@ int bsearch(int l, int r) {
   return l;
 }
 
-//ooooov..... 即答案右邊界，符合條件最大的
+// oooooo..... 找最後一個 o（符合條件的最大值）
 int bsearch(int l, int r) {
   while (l < r) {
     int mid = (l + r + 1) >> 1;

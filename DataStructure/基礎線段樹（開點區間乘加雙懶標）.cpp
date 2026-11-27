@@ -1,7 +1,5 @@
-用途： 原 codebook 僅有基礎加值，
-此處提供標準的區間乘法、
-區間加法與區間求和的雙標記下傳
-（Push Down）模板。
+// 線段樹：區間乘、區間加、區間和（mod）
+// 兩個懶標下傳順序：先乘後加
 #define maxn 100005
 long long st[maxn << 2], mul[maxn << 2], add_tag[maxn << 2], data[maxn];
 long long mod;

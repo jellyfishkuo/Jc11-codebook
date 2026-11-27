@@ -1,25 +1,19 @@
-/*利用prefix前綴XOR和
- 如果要求[x, y]的XOR和只要回答prefix[y] ^ prefix[x - 1]即可在O(1)回答
- 同時維護cnt[i]代表[x, y]XOR和 == i的個數
- 如此我們知道[l, r]可以快速知道[l - 1, r], [l + 1, r], [l, r - 1], [l, r + 1]的答案
- 就符合Mo's algorithm的思維O(N * sqrt(n))
- 每次轉移為O(1)，具體轉移方法在下面*/
+/* 莫隊 O(N sqrt N)
+  例題：詢問 [l, r] 內有幾對 x<=y 使區間 XOR 為 k
+  用前綴 XOR：[x, y] 的 XOR = prefix[y] ^ prefix[x-1]
+  維護 cnt[v] = 目前區間內 prefix 值為 v 的個數，
+  區間左右端點各移動一格都是 O(1) 轉移
+*/
 #define maxn 100005
-//在此prefix[i]是[1, i]的XOR和
-int prefix[maxn];
-//log_2(1000000) = 19.931568569324174087221916576937...
-//所以開到1 << 20
-//cnt[i]代表的是有符合nums[x, y] such that nums[x] ^ nums[x + 1] ^ .. ^ nums[y] == i
-//的個數
-long long cnt[1 << 20];
-//塊大小 -> sqrt(n)
-int sqrtQ;
+int prefix[maxn];      // prefix[i] = [1, i] 的 XOR
+long long cnt[1 << 20]; // 值域 < 2^20 (log2(1e6) ≈ 19.9)
+int sqrtQ;             // 塊大小 sqrt(n)
 struct Query {
   int l, r, id;
   bool operator < (const Query& other) const {
     if (this->l / sqrtQ != other.l / sqrtQ)
       return this->l < other.l;
-    //奇偶排序(優化)
+    // 奇偶塊交替排序（優化常數）
     if (this->l / sqrtQ & 1)
       return this->r < other.r;
     return this->r > other.r;
@@ -47,7 +41,7 @@ int main() {
   }
   for (int i = 1; i <= m; ++i) {
     scanf("%d %d", &querys[i].l, &querys[i].r);
-    //減1是因為prefix[i]是[1, i]的前綴XOR和，所以題目問[l, r]我們要回答[l - 1, r]的答案
+    // 前綴 XOR：問 [l, r] 等於在 prefix 上問 [l-1, r]
     --querys[i].l;
     querys[i].id = i;
   }

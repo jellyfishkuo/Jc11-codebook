@@ -1,3 +1,5 @@
+// 字元間插入 '.'，奇偶長度回文一起處理, O(n)
+// r[i]: 以位置 i 為中心的回文半徑
 #include<bits/stdc++.h>
 #define T(x) ((x)%2 ? s[(x)/2] : '.')
 using namespace std;

@@ -1,10 +1,7 @@
-/*A*求k短路
- f(x) = g(x) + h(x)
- g(x) 是實際cost，h(x) 是估計cost
- 在此h(x)用所有點到終點的最短距離，
- 則當用Astar找點
- 當該點cnt[u] == k時即得到該點的第k短路
-*/
+// A* 求 s 到 t 的第 k 短路
+// f(x) = g(x) + h(x)，g: 實際距離，h: 估計距離
+// h(x) 取 x 到終點的最短距離（反向圖 dijkstra）
+// 終點第 k 次出隊時的 g 即為第 k 短路
 #define maxn 105
 struct Edge { int u, v, w; };
 struct Item_pqH {
@@ -20,13 +17,12 @@ struct Item_astar {
   }
 };
 vector<vector<Edge>> G;
-//反向圖，用於建h(u)
+// 反向圖，用來求 h(u)
 vector<vector<Edge>> invertG;
 int h[maxn];
 bool visited[maxn];
 int cnt[maxn];
-//用反向圖去求出每一點到終點的最短距離，
-//並以此當作h(u)
+// 在反向圖上從 t 跑最短路，得到 h(u)
 void dijkstra(int s, int t) {
   memset(visited, 0, sizeof(visited));
   priority_queue<Item_pqH> pq;
@@ -54,7 +50,7 @@ int Astar(int s, int t, int k) {
     Item_astar curr = pq.top();
     pq.pop();
     ++cnt[curr.u];
-    //終點出現k次，此時即可得k短路
+    // 終點出現 k 次 => 第 k 短路
     if (cnt[t] == k)
       return curr.g;
     for (Edge& edge: G[curr.u]) {

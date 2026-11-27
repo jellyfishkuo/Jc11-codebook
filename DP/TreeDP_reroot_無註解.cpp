@@ -1,4 +1,4 @@
-/*re-root dp on tree O(n + n + n) -> O(n)*/
+// 換根 DP：求每個點到其他所有點的距離和 O(n)
 class Solution  {
 public:
   vector<int> sumOfDistancesInTree(int n, vector<vector<int>>& edges)  {
@@ -21,27 +21,27 @@ private:
   bool visited[30005];
   int subtreeSize[30005];
   vector<int> res;
-  //求subtreeSize
+  // 求 subtreeSize
   int dfs(int u) {
     this->visited[u] = true;
     for (int v: this->G[u])
       if (!this->visited[v])
         this->subtreeSize[u] += this->dfs(v);
-    //自己
+    // 加上自己
     this->subtreeSize[u] += 1;
     return this->subtreeSize[u];
   }
-  //求res[0], 0到所有點的距離
+  // 求 res[0]：0 到所有點的距離和
   int dfs2(int u, int dis) {
     this->visited[u] = true;
     int sum = 0;
     for (int v: this->G[u])
       if (!visited[v])
         sum += this->dfs2(v, dis + 1);
-    //要加上自己的距離
+    // 加上自己這層的距離
     return sum + dis;
   }
-  //算出所有的res
+  // 換根：res[v] = res[u] + n - 2 * size[v]
   void dfs3(int u, int n) {
     this->visited[u] = true;
     for (int v: this->G[u]) {

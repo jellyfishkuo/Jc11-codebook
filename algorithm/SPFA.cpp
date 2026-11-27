@@ -24,7 +24,7 @@ bool SPFA(int st) // 平均O(V + E) 最糟O(VE)
       if (inq[e.t]) continue;
       ++cnt[e.t];
       if (cnt[e.t] > n)
-        return false; // negtive cycle
+        return false; // 有負環
       inq[e.t] = true;
       q.push(e.t);
     }

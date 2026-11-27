@@ -1,4 +1,5 @@
-/* 核心: 最大點獨立集 = |V| - |最大匹配數|，用匈牙利演算法找出最大匹配數 */
+// 匈牙利演算法求二分圖最大匹配 O(VE)
+// 例題：最大獨立集 = |V| - 最大匹配數
 vector<Student> boys;
 vector<Student> girls;
 vector<vector<int>> G;

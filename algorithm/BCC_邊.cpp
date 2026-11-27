@@ -1,7 +1,6 @@
-//oi-wiki，找無向圖的邊雙連通分量個數，
-//並輸出每個邊雙連通分量
-//對於任意u、v，刪去哪個邊都不會不連通 
-//-> 邊雙連通(V + E)
+// 邊雙連通分量 (oi-wiki), O(V + E)
+// 分量內任刪一條邊仍連通
+// bcc_cnt: 個數, bcc[i]: 第 i 個分量的點
 constexpr int N = 5e5 + 5, M = 2e6 + 5;
 int n, m, ans;
 int tot = 1, hd[N];

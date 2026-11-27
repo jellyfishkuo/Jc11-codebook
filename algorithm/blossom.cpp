@@ -1,3 +1,5 @@
+// 一般圖最大匹配（帶花樹）O(V^3)
+// 點編號 1~n，maxMatch() 回傳匹配數，match[] 為配對
 const int maxn = 500 + 10;
 
 struct Edge { int s, t; };

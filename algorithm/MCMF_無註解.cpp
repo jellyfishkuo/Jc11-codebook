@@ -1,9 +1,11 @@
+// 最小費用最大流（SPFA 找最短增廣路）
+// 例題：M 個月的生產/銷售/囤貨，求最大利潤
 #define maxn 225
 #define INF 0x3f3f3f3f
 struct Edge {
   int u, v, cap, flow, cost;
 };
-//node size, edge size, source, target
+// 點數, 邊數, 源點, 匯點
 int n, m, s, t;
 vector<vector<int>> G;
 vector<Edge> edges;
@@ -18,7 +20,7 @@ void addEdge(int u,int v,int cap,int cost) {
   G[u].emplace_back(m - 2);
   G[v].emplace_back(m - 1);
 }
-//一邊求最短路的同時一邊MaxFLow
+// 用 SPFA 找費用最短的增廣路，沿路推流
 bool SPFA(long long& maxFlow, long long& minCost) {
   // memset(outFlow, 0x3f, sizeof(outFlow));
   memset(dis, 0x3f, sizeof(dis));
@@ -47,12 +49,11 @@ bool SPFA(long long& maxFlow, long long& minCost) {
       }
     }
   }
-  //如果dis[t] > 0代表根本不賺還倒賠
+  // 最短路費用 > 0 代表再流只會虧錢，停止
   if (dis[t] > 0) return false;
   maxFlow += outFlow[t];
   minCost += dis[t] * outFlow[t];
-  //一路更新回去這次最短路流完後要維護的
-  //MaxFlow演算法相關(如反向邊等)
+  // 沿 parent 回溯更新正向邊與反向邊的流量
   int curr = t;
   while (curr != s) {
     edges[parent[curr]].flow += outFlow[t];
@@ -70,10 +71,10 @@ int main() {
   int T;
   scanf("%d", &T);
   for (int Case = 1; Case <= T; ++Case){
-    //總共幾個月，囤貨成本
+    // M: 月數, I: 每月囤貨成本
     int M, I;
     scanf("%d %d", &M, &I);
-    //node size
+    // 點數
     n = M + M + 2;
     G.assign(n + 5, vector<int>());
     edges.clear();

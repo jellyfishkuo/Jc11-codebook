@@ -1,4 +1,5 @@
-//重點: 要求輸入資料隨機，否則可能被卡時間
+// 珂朵莉樹 (ODT)：用 set 存值相同的區間
+// 有區間賦值且資料隨機時才保證複雜度
 struct Node {
   long long l, r;
   mutable long long val;
@@ -9,48 +10,44 @@ struct Node {
   }
 };
 set<Node> chthollyTree;
-//將[l, r] 拆成 [l, pos - 1], [pos, r]
+// 把 [l, r] 切成 [l, pos-1] 和 [pos, r]
 set<Node>::iterator split(long long pos) {
-  //找第一個左端點大於等於pos的區間
+  // 找第一個左端點 >= pos 的區間
   set<Node>::iterator it = chthollyTree.lower_bound(Node(pos, 0, 0));
-  //運氣很好直接找到左端點是pos的區間
+  // 左端點剛好是 pos
   if (it != chthollyTree.end() && it->l == pos)
     return it;
-  //到這邊代表找到的是第一個左端點大於pos的區間
-  //it - 1即可找到左端點等於pos的區間
-  //(不會是別的，因為沒有重疊的區間)
+  // 否則前一個區間一定包含 pos（區間不重疊）
   --it;
   long long l = it->l, r = it->r;
   long long val = it->val;
   chthollyTree.erase(it);
   chthollyTree.insert(Node(l, pos-1, val));
-  //回傳左端點是pos的區間iterator
+  // 回傳左端點為 pos 的區間
   return chthollyTree.insert(Node(pos, r, val)).first;
 }
-//區間賦值
+// 區間賦值
 void assign(long long l, long long r, long long val) {
-  //<注意>
-  //end與begin的順序不能調換，
-  //因為end的split可能會改變begin的區間
-  //因為end可以在原本begin的區間中
+  // 注意：一定要先 split(r+1) 再 split(l)，
+  //   反過來的話 begin 可能會被 split 弄失效
   set<Node>::iterator end = split(r + 1), begin = split(l);
-  //begin到end全部刪掉
+  // 刪掉 [l, r] 內所有區間
   chthollyTree.erase(begin, end);
-  //填回去[l, r]的區間
+  // 插回一整段 [l, r]
   chthollyTree.insert(Node(l, r, val));
 }
-//區間加值(直接一個個區間去加)
+// 區間加值（逐個區間加）
 void add(long long l, long long r, long long val) {
   set<Node>::iterator end = split(r + 1);
   set<Node>::iterator begin = split(l);
   for (set<Node>::iterator it = begin; it != end; ++it)
     it->val += val;
 }
-//查詢區間第k小 -> 直接把每個區間丟去vector排序
+// 區間第 k 小：把每段丟進 vector 排序
 long long getKthSmallest(long long l, long long r, long long k) {
   set<Node>::iterator end = split(r + 1);
   set<Node>::iterator begin = split(l);
-  //pair -> first: val, second: 區間長度
+  // pair: (值, 區間長度)
   vector<pair<long long, long long>> vec;
   for (set<Node>::iterator it = begin; it != end; ++it) {
     vec.push_back({it->val, it->r - it->l + 1});
@@ -60,10 +57,10 @@ long long getKthSmallest(long long l, long long r, long long k) {
     k -= p.second;
     if (k <= 0) return p.first;
   }
-  //不應該跑到這
+  // 正常不會執行到這裡
   return -1;
 }
-//快速冪
+// 快速冪
 long long qpow(long long x, long long n, long long mod) {
   long long res = 1;
   x %= mod;
@@ -74,7 +71,7 @@ long long qpow(long long x, long long n, long long mod) {
   }
   return res;
 }
-//區間n次方和
+// 區間 n 次方和 mod
 long long sumOfPow(long long l, long long r, long long n, long long mod) {
   long long total = 0;
   set<Node>::iterator end = split(r + 1);

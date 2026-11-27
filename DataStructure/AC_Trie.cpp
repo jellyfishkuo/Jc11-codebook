@@ -1,13 +1,14 @@
+// AC 自動機：多模式字串匹配
 const int maxn = 1e4 + 10;  // 單字字數
 const int maxl = 50 + 10;   // 單字字長
 const int maxc = 128;       // 單字字符數
 const char minc = ' ';      // 首個 ASCII
 
 int trie[maxn*maxl][maxc];  // 原字典樹
-int val[maxn*maxl];         // 結尾(單字編號)
-int cnt[maxn*maxl];         // 結尾(重複個數)
+int val[maxn*maxl];         // 結尾的單字編號
+int cnt[maxn*maxl];         // 結尾的單字重複個數
 int fail[maxn*maxl];        // failure link
-bool vis[maxn*maxl];        // 同單字不重複
+bool vis[maxn*maxl];        // 同一單字只算一次
 
 struct ACTrie {
   int seq, root;
@@ -46,8 +47,8 @@ struct ACTrie {
       }
     }
   }
-  // 要存 wordId 才要 vec
-  // 同單字重複match要把所有vis取消掉
+  // vec: 要記錄匹配到的單字編號時才傳
+  // 同一單字要重複計算時，把 vis 相關判斷拿掉
   int match(char* s, vector<int>& vec) {
     int res = 0;
     memset(vis, 0, sizeof(vis));
@@ -59,12 +60,11 @@ struct ACTrie {
         if(cnt[k]) vec.push_back(val[k]);
       }
     }
-    return res;     // 匹配到的單字量
+    return res;     // 匹配到的單字數
   }
 };
 
 ACTrie ac;      // 建構，初始化
 ac.insert(s);   // 加字典單字
-// 加完字典後
-ac.build();     // !!! 建 failure link !!!
-ac.match(s);    // 多模式匹配(傳入vec可以存編號)
+ac.build();     // 插完所有單字後一定要建 fail
+ac.match(s);    // 多模式匹配（傳 vec 可存編號）

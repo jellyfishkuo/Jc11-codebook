@@ -1,17 +1,16 @@
+// KM：二分圖最大權完美匹配（n x n 權重 W）
 #define maxn 505
 int W[maxn][maxn];
 int Lx[maxn], Ly[maxn];
 bool S[maxn], T[maxn];
-//L[i] = j -> S_i配給T_j, -1 for 還沒匹配
+// L[j] = i: T_j 配給 S_i，-1 表示未匹配
 int L[maxn];
 int n;
 bool match(int i) {
   S[i] = true;
   for (int j = 0; j < n; ++j) {
-    // KM重點
-    // Lx + Ly >= selected_edge(x, y)
-    // 要想辦法降低Lx + Ly
-    // 所以選Lx + Ly == selected_edge(x, y)
+    // 頂標條件 Lx[i] + Ly[j] >= W[i][j]，
+    // 只走相等子圖（等號成立）的邊
     if (Lx[i] + Ly[j] == W[i][j] && !T[j]) {
       T[j] = true;
       if ((L[j] == -1) || match(L[j])) {
@@ -22,12 +21,8 @@ bool match(int i) {
   }
   return false;
 }
-//修改二分圖上的交錯路徑上點的權重
-//此舉是在通過調整vertex labeling看看
-//能不能產生出新的增廣路
-//(KM的增廣路要求Lx[i] + Ly[j] == W[i][j])
-//在這裡優先從最小的diff調調看，
-//才能保證最大權重匹配
+// 調整頂標：取最小的 diff 修改交錯樹上的點，
+// 讓相等子圖多出新的邊，保證得到最大權匹配
 void update() {
   int diff = 0x3f3f3f3f;
   for (int i = 0; i < n; ++i) {
@@ -54,7 +49,7 @@ void KM() {
       memset(S, false, sizeof(S));
       memset(T, false, sizeof(T));
       if (match(i)) break;
-      else update(); //去調整vertex labeling以增加增廣路徑
+      else update(); // 找不到增廣路就調整頂標
     }
   }
 }

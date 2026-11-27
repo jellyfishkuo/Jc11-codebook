@@ -1,8 +1,7 @@
-用途： 求解一組布林變數在滿足若干個 x v y
- 形式的條件下是否有可行解。利用強連通分量
- （SCC Tarjan）來判斷與構造解。
-// 核心：若 (A 或 B) 為真，則 (!A -> B) 且 
-// (!B -> A) 建立有向邊
+// 2-SAT：每個子句形如 (x or y)，判斷是否有解
+// (A or B) 等價於 !A -> B 且 !B -> A，建圖後
+// 用 SCC (Tarjan) 判斷並構造解
+// 變數 i 的「真」為點 i，「假」為點 i + n
 struct TwoSat {
   int n;
   vector<vector<int>> G;
@@ -19,8 +18,7 @@ struct TwoSat {
     timer = scc_cnt = 0;
   }
   void add_clause(int u, bool u_val, int v, bool v_val) {
-    // u_val == true 代表變數為真，
-    // false 代表變數為假
+    // u_val/v_val: 子句要求該變數為真或假
     int x = u + (u_val ? 0 : n);
     int y = v + (v_val ? 0 : n);
     int not_x = u + (u_val ? n : 0);
@@ -54,11 +52,10 @@ struct TwoSat {
       if (!dfn[i]) tarjan(i);
     ans.assign(n, false);
     for (int i = 0; i < n; ++i) {
-      if (scc[i] == scc[i + n]) 
-        return false; 
-        // x 與 !x 在同個 SCC 中，無解
-      ans[i] = (scc[i] < scc[i + n]); 
-      // 拓撲序較後的 SCC 形式即為可行解
+      if (scc[i] == scc[i + n]) // x 與 !x 同 SCC => 無解
+        return false;
+      // Tarjan 的 SCC 編號越小拓撲序越後，取它為真
+      ans[i] = (scc[i] < scc[i + n]);
     }
     return true;
   }

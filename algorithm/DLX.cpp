@@ -1,3 +1,4 @@
+// Dancing Links：精確覆蓋（選若干列，使每一行恰被覆蓋一次）
 struct DLX {
   int seq, resSize;
   int col[maxn], row[maxn];
@@ -43,7 +44,7 @@ struct DLX {
     }
     L[R[c]] = R[L[c]] = c;
   }
-  bool dfs(int idx=0) {   // 判斷其中一解版
+  bool dfs(int idx=0) {   // 版本一：找到任一解就回傳
     if(R[0] == 0) {
       resSize = idx;
       return true;
@@ -64,9 +65,9 @@ struct DLX {
     recover(c);
     return false;
   }
-  void dfs(int idx=0) {   // 判斷最小 dfs depth 版
+  void dfs(int idx=0) {   // 版本二：求最少要選幾列
     if(R[0] == 0) {
-      resSize = min(resSize, idx); // 注意init值
+      resSize = min(resSize, idx); // resSize 要先設成很大
       return;
     }
     int c = R[0];

@@ -19,8 +19,8 @@ int kmp() {
     else if(j) j = f[j-1];
     else i++;
     if(j == m) {
-      res++;  // 找到答案
-      j = 0;  // non-overlapping
+      res++;  // 找到一次匹配
+      j = 0;  // 不可重疊；可重疊改 j = f[j-1]
     }
   }
   return res;

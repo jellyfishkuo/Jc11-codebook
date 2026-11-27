@@ -1,6 +1,5 @@
-用途： 經典的可持久化資料結構。常用於在 
-O(log n) 時間內查詢動態或靜態區間的第 K 小數。
-// 區間第 K 小可持久化線段樹
+// 主席樹（可持久化線段樹）：區間第 K 小
+// 每次插入 O(log n) 個新節點，查詢 O(log n)
 struct PersistentSegmentTree {
   struct Node { int l, r, sum; } st[maxn * 40];
   int root[maxn], cnt;
@@ -19,7 +18,7 @@ struct PersistentSegmentTree {
   int query(int u, int v, int l, int r, int k) {
     if (l == r) return l;
     int count = st[st[v].l].sum - st[st[u].l].sum; 
-    // 前綴和差值即為區間內的頻率
+    // 兩個版本相減 = 區間內落在左半值域的個數
     int mid = (l + r) >> 1;
     if (k <= count) return query(st[u].l, st[v].l, l, mid, k);
     else return query(st[u].r, st[v].r, mid + 1, r, k - count);

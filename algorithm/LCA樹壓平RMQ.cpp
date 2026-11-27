@@ -1,15 +1,15 @@
-//樹壓平求LCA RMQ(sparse table O(nlogn)建立，O(1)查詢)，求任意兩點距離，
-//如果用笛卡兒樹可以壓到O(n)建立，O(1)查詢
-//理論上可以過，但遇到直鏈的case dfs深度會stack overflow
+// 樹壓平 (Euler tour) + RMQ 求 LCA 與兩點距離
+// sparse table 建表 O(n log n)、查詢 O(1)
+// 注意：樹是一條長鏈時遞迴 DFS 可能 stack overflow
 #define maxn 100005
 struct Edge {
   int u, v, w;
 };
 int dep[maxn], pos[maxn];
 long long dis[maxn];
-int st[maxn * 2][32]; //sparse table
-int realLCA[maxn * 2][32]; //最小深度對應的節點，及真正的LCA
-int Log[maxn]; //取代std::log2
+int st[maxn * 2][32]; // sparse table（存深度）
+int realLCA[maxn * 2][32]; // 最小深度對應的節點 = LCA
+int Log[maxn]; // 預處理 log2
 int tp; // timestamp
 vector<vector<Edge>> G; // tree
 void calLog() {
@@ -32,14 +32,14 @@ void buildST() {
     }
   }
 } // O(nlogn)
-int query(int l, int r) {// [l, r] min depth即為lca的深度
+int query(int l, int r) {// [l, r] 最小深度的點即為 LCA
   int k = Log[r - l + 1];
   if (st[l][k] < st[r - (1 << k) + 1][k])
     return realLCA[l][k];
   else
     return realLCA[r - (1 << k) + 1][k];
 }
-void dfs(int u, int p) {//euler tour
+void dfs(int u, int p) {// Euler tour
   pos[u] = tp;
   st[tp][0] = dep[u];
   realLCA[tp][0] = dep[u];

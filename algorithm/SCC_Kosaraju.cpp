@@ -1,6 +1,6 @@
-//做兩次dfs, O(V + E)
-//g 是原圖，g2 是反圖
-//s是dfs離開的節點
+// 兩次 DFS, O(V + E)
+// g: 原圖, g2: 反圖
+// s: 第一次 DFS 依離開順序記錄的節點
 void dfs1(int u) {
   vis[u] = true;
   for (int v : g[u])

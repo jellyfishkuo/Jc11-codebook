@@ -1,12 +1,11 @@
 vector<vector<int>> G;
 int N, timer;
 bool visited[105];
-int dfn[105]; // 第一次visit的時間
+int dfn[105]; // DFS 序（第一次拜訪時間）
 int low[105]; 
-//最小能回到的父節點
-//(不能是自己的parent)的visTime
+// 不經過父邊能回到的最小 dfn
 int res;
-//求割點數量
+// 割點數量
 void tarjan(int u, int parent) {
   int child = 0;
   bool isCut = false;
@@ -23,7 +22,7 @@ void tarjan(int u, int parent) {
     else if (v != parent)
       low[u] = min(low[u], dfn[v]);
   }
-//If u is root of DFS tree->有兩個以上的children
+// 根節點：有兩個以上子樹才是割點
   if (parent == -1 && child >= 2)
     isCut = true;
   if (isCut) ++res;

@@ -1,3 +1,5 @@
+// Dinic 最大流 O(V^2 E)，二分圖匹配時 O(E sqrt V)
+// init() 後 addEdge(s, t, cap)，dinic() 回傳 S->T 最大流
 const int maxn = 1e5 + 10;
 const int inf = 0x3f3f3f3f;
 struct Edge { int s, t, cap, flow; };

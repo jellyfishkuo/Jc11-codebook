@@ -1,4 +1,5 @@
-#define maxn 2005 //500 * 4 + 5 //純2D segment tree 區間查詢單點修改最大最小值
+// 2D 線段樹：單點修改、矩形查詢最大/最小值
+#define maxn 2005 // 500 * 4 + 5
 int maxST[maxn][maxn], minST[maxn][maxn];
 int N;
 void modifyY(int index, int l, int r,int val,
@@ -75,7 +76,7 @@ int main() {
     char op;
     scanf("%d", &q);
     while (q--) {
-      getchar(); //for \n
+      getchar(); // 吃掉換行
       scanf("%c", &op);
       if (op == 'q') {
         scanf("%d %d %d %d", &xql, &yql, &xqr, &yqr);

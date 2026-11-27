@@ -1,7 +1,5 @@
- 題意：給定兩射線方向和速度，問兩射線最近距離。
- 題解
-  假設 F(t) 為兩射線在時間 t 的距離，
-  F(t) 為二次函數，可用三分搜找二次函數最小值。
+// 例題：給兩條射線的起點、方向與速度，求最近距離
+// 解：距離平方 F(t) 是二次函數（單峰），三分搜 t
 struct Point{
   double x, y, z;
   Point() {}
@@ -19,7 +17,7 @@ struct Point{
   { return Point(x*d, y*d, z*d); }
   Point operator/(const double &d) const
   { return Point(x/d, y/d, z/d); }
-  double dist(const Point &rhs) const {
+  double dist(const Point &rhs) const { // 距離平方
     double res = 0;
     res+=(x-rhs.x)*(x-rhs.x);
     res+=(y-rhs.y)*(y-rhs.y);
@@ -28,7 +26,7 @@ struct Point{
   }
 };
 int main(){
-  IOS;     //輸入優化
+  IOS;     // 輸入優化
   int T;
   cin>>T;
   for(int ti=1;ti<=T;++ti){
@@ -53,13 +51,12 @@ int main(){
   }
 }
 
-//oi wiki模板，[l, r]
-//只要是單峰函數，三分可找最大或最小，以下為最小化
-//計算lmid以及rmid時要避免數字溢出
+// OI wiki 模板，區間 [l, r]，求單峰函數最小值
+// （求最大值把 < 改成 >）
 while (r - l > eps) {
- mid = (l + r) / 2;
- lmid = mid - eps;
- rmid = mid + eps;
- if (f(lmid) < f(rmid)) r = mid;
- else l = mid;
+  mid = (l + r) / 2;
+  lmid = mid - eps;
+  rmid = mid + eps;
+  if (f(lmid) < f(rmid)) r = mid;
+  else l = mid;
 }

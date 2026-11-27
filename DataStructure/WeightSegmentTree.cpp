@@ -1,4 +1,4 @@
-//權值線段樹 + 離散化 解決區間第k小問題
+// 權值線段樹 + 離散化：全域第 k 小
 #define maxn 30005
 int nums[maxn];
 int getArr[maxn];
@@ -16,11 +16,11 @@ void update(int index, int l, int r, int qx){
     update(index*2 + 1, mid + 1, r, qx);
   st[index] = st[index*2] + st[index*2 + 1];
 }
-//找區間第k個小的
+// 找第 k 小
 int query(int index, int l, int r, int k) {
   if (l == r) return id[l];
   int mid = (l + r) / 2;
-  //k比左子樹小
+  // k 不超過左子樹的個數 -> 往左找
   if (k <= st[index*2])
     return query(index*2, l, mid, k);
   else
@@ -42,8 +42,7 @@ int main() {
     }
     for (int i = 0; i < n; ++i)
       cin >> getArr[i];
-    //離散化
-    //防止 m == 0
+    // 離散化（m == 0 時也要能處理）
     if (m) sort(id + 1, id + m + 1);
     int stSize = unique(id + 1, id + m + 1) - (id + 1);
     for (int i = 1; i <= m; ++i) {
