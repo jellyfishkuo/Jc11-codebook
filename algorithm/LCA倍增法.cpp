@@ -3,7 +3,8 @@
 #define maxn 100005
 struct Edge { int u, v, w; };
 vector<vector<Edge>> G; // tree
-int fa[maxn][31]; // fa[u][i]: u 的第 2^i 個祖先
+// fa[u][i]: u 的第 2^i 個祖先
+int fa[maxn][31];
 long long dis[maxn][31];
 int dep[maxn];// 深度
 void dfs(int u, int p) {// 預處理 fa
@@ -13,7 +14,8 @@ void dfs(int u, int p) {// 預處理 fa
   //   第 2^(i-1) 個祖先
   for (int i = 1; i < 31; ++i) {
     fa[u][i] = fa[fa[u][i - 1]][i - 1];
-    dis[u][i] = dis[fa[u][i - 1]][i - 1] + dis[u][i - 1];
+    dis[u][i] = dis[fa[u][i - 1]][i - 1] +
+        dis[u][i - 1];
   }
   // 走訪子節點
   for (Edge& edge: G[u]) {
@@ -29,7 +31,8 @@ long long lca(int x, int y) {
   int deltaDep = dep[y] - dep[x];
   long long res = 0;
   // 讓 y 跳到和 x 同深度
-  for (int i = 0; deltaDep != 0; ++i, deltaDep >>= 1)
+  for (int i = 0; deltaDep != 0; ++i,
+      deltaDep >>= 1)
     if (deltaDep & 1)
       res += dis[y][i], y = fa[y][i];
   if (y == x) // 其中一點是另一點的祖先
@@ -61,7 +64,8 @@ int main() {
     int u;
     while (q--) {
       scanf("%d %d", &u, &v);
-      printf("%lld%c", lca(u + 1, v + 1), (q) ? ' ' : '\n');
+      printf("%lld%c", lca(u + 1, v + 1), (q)
+          ? ' ' : '\n');
     }
   }
 }

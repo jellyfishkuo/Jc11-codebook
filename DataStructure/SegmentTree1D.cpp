@@ -34,7 +34,7 @@ int qry(int ql, int qr, int l, int r, int i){
     tag[i] = 0;
   }
   int sum = 0;
-  if (ql <= mid) 
+  if (ql <= mid)
     sum+=query(ql, qr, l, mid, i * 2);
   if (qr > mid)
     sum+=query(ql, qr, mid+1, r, i*2+1);
@@ -45,7 +45,8 @@ void update(
 // [ql, qr] 修改區間, [l, r] 目前節點的區間
 // c 為加上的值
   if (ql <= l && r <= qr) {
-    st[i] += (r - l + 1) * c; // 求和要乘上區間長度
+    // 求和要乘上區間長度
+    st[i] += (r - l + 1) * c;
     tag[i] += c;
     return;
   }

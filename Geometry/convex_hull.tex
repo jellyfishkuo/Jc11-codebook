@@ -33,7 +33,7 @@ Polygon convex_hull(Point* p, int n) {
   for(int i=0; i<n; i++) {
     if(p[i].y<ly || (p[i].y==ly&&p[i].x<lx)){
       lx = p[i].x, ly = p[i].y;
-    } 
+    }
   }
 
   for(int i=0; i<n; i++) {

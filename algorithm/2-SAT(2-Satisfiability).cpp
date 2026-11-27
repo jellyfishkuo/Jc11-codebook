@@ -12,12 +12,13 @@ struct TwoSat {
   void init(int vars) {
     n = vars;
     G.assign(2 * n, vector<int>());
-    dfn.assign(2 * n, 0); 
+    dfn.assign(2 * n, 0);
     low.assign(2 * n, 0);
-    scc.assign(2 * n, 0); 
+    scc.assign(2 * n, 0);
     timer = scc_cnt = 0;
   }
-  void add_clause(int u, bool u_val, int v, bool v_val) {
+  void add_clause(int u, bool u_val, int v,
+      bool v_val) {
     // u_val/v_val: 子句要求該變數為真或假
     int x = u + (u_val ? 0 : n);
     int y = v + (v_val ? 0 : n);
@@ -31,30 +32,32 @@ struct TwoSat {
     stack.push_back(u); in_stack[u] = true;
     for (int v : G[u]) {
       if (!dfn[v]) {
-        tarjan(v); 
+        tarjan(v);
         low[u] = min(low[u], low[v]);
-      } 
-      else if (in_stack[v]) 
+      }
+      else if (in_stack[v])
         low[u] = min(low[u], dfn[v]);
     }
     if (low[u] == dfn[u]) {
       scc_cnt++; int v;
       do {
-        v = stack.back(); 
+        v = stack.back();
         stack.pop_back();
-        in_stack[v] = false; 
+        in_stack[v] = false;
         scc[v] = scc_cnt;
       } while (v != u);
     }
   }
   bool solve(vector<bool>& ans) {
-    for (int i = 0; i < 2 * n; ++i) 
+    for (int i = 0; i < 2 * n; ++i)
       if (!dfn[i]) tarjan(i);
     ans.assign(n, false);
     for (int i = 0; i < n; ++i) {
-      if (scc[i] == scc[i + n]) // x 與 !x 同 SCC => 無解
+      // x 與 !x 同 SCC => 無解
+      if (scc[i] == scc[i + n])
         return false;
-      // Tarjan 的 SCC 編號越小拓撲序越後，取它為真
+      // Tarjan 中 SCC 編號越小，拓撲序越後，
+      // 取編號小的那邊為真
       ans[i] = (scc[i] < scc[i + n]);
     }
     return true;

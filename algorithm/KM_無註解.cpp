@@ -28,7 +28,8 @@ void update() {
   for (int i = 0; i < n; ++i) {
     if (S[i]) {
       for (int j = 0; j < n; ++j) {
-        if (!T[j]) diff = min(diff, Lx[i] + Ly[j] - W[i][j]);
+        if (!T[j]) diff = min(diff, Lx[i] +
+            Ly[j] - W[i][j]);
       }
     }
   }

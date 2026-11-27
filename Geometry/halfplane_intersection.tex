@@ -28,7 +28,7 @@ Polygon halfplaneIntersect(vector<Line>&nar){
 
   int ql = 0, qr = 0;
   Line L[maxn] = {nar[0]};
-  Point P[maxn]; 
+  Point P[maxn];
 
   for(int i=1; i<nar.size(); i++) {
     for(; ql<qr&&!lft(P[qr-1],nar[i]); qr--);

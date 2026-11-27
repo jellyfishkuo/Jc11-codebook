@@ -28,7 +28,8 @@ void dfs1(int u, int p) {
     }
   }
 }
-// 第二次 DFS：剖分，t 為目前重鍊的頂點（根的 t = 根）
+// 第二次 DFS：剖分，t 為目前重鍊的頂點（根的 t =
+//   根）
 void dfs2(int u, int t) {
   top[u] = t;
   dfn[u] = dfsTime;
@@ -78,7 +79,8 @@ int main() {
       // 先求 LCA
       int lca = LCA(u, v);
       // 路徑長（邊數）
-      int dis = depth[u] + depth[v] - 2 * depth[lca];
+      int dis = depth[u] + depth[v] - 2
+          * depth[lca];
       // 讓 v 不比 u 淺
       if (depth[u] > depth[v]) swap(u, v);
       if (u == v) {
@@ -86,7 +88,8 @@ int main() {
       }
       else if (dis % 2 == 0) {
         // 路徑長為偶數 -> 有唯一中點
-        printf("The fleas meet at %d.\n", getK_parent(v, dis / 2));
+        printf("The fleas meet at %d.\n",
+            getK_parent(v, dis / 2));
       }
       else {
         // 路徑長為奇數 -> 中間兩點
@@ -94,7 +97,8 @@ int main() {
           int x = getK_parent(u, dis / 2);
           int y = getK_parent(v, dis / 2);
           if (x > y) swap(x, y);
-          printf("The fleas jump forever between %d and %d.\n", x, y);
+          printf("The fleas jump forever "
+                 "between %d and %d.\n", x, y);
         }
         else {
           // 技巧：深的點 v 往上 dis/2 步得 y，
@@ -103,7 +107,8 @@ int main() {
           int y = getK_parent(v, dis / 2);
           int x = getK_parent(y, 1);
           if (x > y) swap(x, y);
-          printf("The fleas jump forever between %d and %d.\n", x, y);
+          printf("The fleas jump forever "
+                 "between %d and %d.\n", x, y);
         }
       }
     }

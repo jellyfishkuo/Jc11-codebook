@@ -5,7 +5,8 @@ struct Point{
   Point() {}
   Point(double _x, double _y, double _z):
     x(_x),y(_y),z(_z){}
-  friend istream& operator>>(istream& is, Point& p) {
+  friend istream& operator>>(istream&
+      is, Point& p) {
     is >> p.x >> p.y >> p.z;
     return is;
   }
@@ -17,7 +18,8 @@ struct Point{
   { return Point(x*d, y*d, z*d); }
   Point operator/(const double &d) const
   { return Point(x/d, y/d, z/d); }
-  double dist(const Point &rhs) const { // 距離平方
+  // 距離平方
+  double dist(const Point &rhs) const {
     double res = 0;
     res+=(x-rhs.x)*(x-rhs.x);
     res+=(y-rhs.y)*(y-rhs.y);
@@ -47,7 +49,8 @@ int main(){
       else L=m1;
     }
     cout<<"Case "<<ti<<": ";
-    cout << fixed << setprecision(4) << sqrt(ans) << '\n';
+    cout << fixed << setprecision(4) <<
+        sqrt(ans) << '\n';
   }
 }
 

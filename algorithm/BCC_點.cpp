@@ -8,7 +8,9 @@ struct edge { int to, nt; } e[M << 1];
 
 int hd[N], tot = 1;
 
-void add(int u, int v) { e[++tot] = edge{v, hd[u]}, hd[u] = tot; }
+void add(int u, int v)
+    { e[++tot] = edge{v, hd[u]},
+    hd[u] = tot; }
 
 void uadd(int u, int v) {add(u,v),add(v,u);}
 

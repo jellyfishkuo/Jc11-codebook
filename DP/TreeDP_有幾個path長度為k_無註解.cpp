@@ -21,9 +21,10 @@ void dfs(int u, int p) {
   res += dp[u][k];
   long long cnt = 0;
   for (int v: G[u]) {
-    if (v == p) continue; // 經過 u、兩端在不同子樹的路徑
+    // 經過 u、兩端在不同子樹的路徑
+    if (v == p) continue;
     for (int x = 0; x <= k - 2; ++x) {
-      cnt += 
+      cnt +=
         dp[v][x]*(dp[u][k-x-1]-dp[v][k-x-2]);
     }
   }

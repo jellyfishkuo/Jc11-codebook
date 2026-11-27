@@ -6,13 +6,15 @@
 struct Edge { int u, v, w; };
 struct Item_pqH {
   int u, w;
-  bool operator <(const Item_pqH& other) const {
+  bool operator <(const Item_pqH&
+      other) const {
     return this->w > other.w;
   }
 };
 struct Item_astar {
   int u, g, f;
-  bool operator <(const Item_astar& other) const {
+  bool operator <(const Item_astar&
+      other) const {
     return this->f > other.f;
   }
 };
@@ -55,7 +57,8 @@ int Astar(int s, int t, int k) {
       return curr.g;
     for (Edge& edge: G[curr.u]) {
       if (cnt[edge.v] < k) {
-        pq.push({edge.v, curr.g + edge.w, curr.g + edge.w + h[edge.v]});
+        pq.push({edge.v, curr.g + edge.w,
+            curr.g + edge.w + h[edge.v]});
       }
     }
   }
@@ -63,7 +66,8 @@ int Astar(int s, int t, int k) {
 }
 int main() {
   int n, m;
-  while (scanf("%d %d", &n, &m) && (n != 0 && m != 0)) {
+  while (scanf("%d %d", &n, &m) &&
+      (n != 0 && m != 0)) {
     G.assign(n + 5, vector<Edge>());
     invertG.assign(n + 5, vector<Edge>());
     int s, t, k;

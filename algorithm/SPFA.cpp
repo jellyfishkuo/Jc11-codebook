@@ -2,7 +2,8 @@ struct Edge{
   int t;
   long long w;
   Edge(){};
-  Edge(int _t, long long _w) : t(_t), w(_w) {}
+  Edge(int _t, long long _w) :
+      t(_t), w(_w) {}
 };
 
 bool SPFA(int st) // 平均O(V + E) 最糟O(VE)

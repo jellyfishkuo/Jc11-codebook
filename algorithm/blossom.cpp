@@ -1,5 +1,6 @@
 // 一般圖最大匹配（帶花樹）O(V^3)
-// 點編號 1~n，maxMatch() 回傳匹配數，match[] 為配對
+// 點編號 1~n，maxMatch() 回傳匹配數，match[]
+//   為配對
 const int maxn = 500 + 10;
 
 struct Edge { int s, t; };
@@ -57,7 +58,7 @@ void blossom(int x, int y) {
 bool bfs(int root) {
   int cur, y, nxt;
   q = queue<int>();
-  q.push(root); 
+  q.push(root);
   memset(inq, 0, sizeof(inq));
   memset(p, -1, sizeof(p));
   for(int i=1; i<=n; i++) base[i] = i;

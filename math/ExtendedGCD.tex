@@ -1,13 +1,16 @@
 \begin{lstlisting}
-/* 擴展歐幾里得：解 ax + by = gcd(a, b)（貝祖等式）
+/* 擴展歐幾里得（貝祖等式）
+  解 ax + by = gcd(a, b)
   b = 0 時：x = 1, y = 0, gcd = a
-  否則由 gcd(a, b) = gcd(b, a mod b) 遞迴得 x', y'：
+  否則由 gcd(a, b) = gcd(b, a mod b)
+  遞迴得 x', y'：
     bx' + (a mod b)y' = gcd
   代入 a mod b = a - b*floor(a/b) 整理得
     ay' + b(x' - floor(a/b)*y') = gcd
   => x = y', y = x' - floor(a/b)*y'
 */
-long long ex_gcd(long long a, long long b, long long& x, long long& y)
+long long ex_gcd(long long a, long long b,
+    long long& x, long long& y)
 {
   if (b == 0)
   {
@@ -34,9 +37,11 @@ long long ex_gcd(long long a, long long b, long long& x, long long& y)
     又 a/g 與 m/g 互質 => x_1 ≡ x_0 (mod m/g)
 */
 // 以下 solve 是例題用法：
-// 原式 P * k'_1 ≡ 2r_1 (mod Q)，對應 a = P, b = 2r_1
+// 原式 P * k'_1 ≡ 2r_1 (mod Q)，對應 a = P, b
+//   = 2r_1
 // 求出 k'_1 後代回 r = k'_1 * P - r_1 枚舉答案
-void solve(long long a, long long b, long long m)
+void solve(long long a, long long b,
+    long long m)
 {
   long long x, y;
   long long gcd = ex_gcd(a, m, x, y);
@@ -46,7 +51,8 @@ void solve(long long a, long long b, long long m)
     long long x_0 = x * b / gcd; // 特解
 
     // 調成最小非負解（x_0 可能是負的）
-    x_0 = (x_0 % (m / gcd) + (m / gcd)) % (m / gcd);
+    x_0 = (x_0 % (m / gcd) + (m / gcd))
+        % (m / gcd);
 
     // r = P(x_0 + t*(m/g)) - r_1
     //   = a*x_0 + t*lcm(a, m) - b/2

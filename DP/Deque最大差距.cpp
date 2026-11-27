@@ -1,6 +1,7 @@
 // 兩人輪流從 deque 兩端取數，求先手最大分差
 // dp[l][r] = 剩 [l, r] 時，先手能領先的最大分數
-// dp[l][r] = max(a[l] - dp[l+1][r], a[r] - dp[l][r-1])
+// dp[l][r] = max(a[l] - dp[l+1][r], a[r] -
+//   dp[l][r-1])
 // （換手後對方領先多少就要扣回來）
 #define maxn 3005
 bool vis[maxn][maxn];

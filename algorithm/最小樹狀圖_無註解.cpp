@@ -1,12 +1,15 @@
 // 最小樹狀圖（朱劉演算法）O(VE)
-// 回傳以 root 為根的最小有向生成樹權重，不存在回傳 -1
+// 回傳以 root 為根的最小有向生成樹權重，
+// 不存在回傳
+//   -1
 const int maxn = 60 + 10;
 const int inf = 0x3f3f3f3f;
 struct Edge {
   int s, t, cap, cost;
 }; // cap: 頻寬（可選）
 int n, m, c;
-int inEdge[maxn], idx[maxn], pre[maxn], vis[maxn];
+int inEdge[maxn], idx[maxn],
+    pre[maxn], vis[maxn];
 // 1. 每個點選入邊中最小的一條
 // 2. 找環，沒有環就結束
 // 3. 把環縮成一點，更新其他點到環的邊權

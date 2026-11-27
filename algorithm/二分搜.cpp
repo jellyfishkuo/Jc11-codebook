@@ -1,4 +1,5 @@
-// 區間 [l, r]；check(x) 為 false 記 '.'，true 記 'o'
+// 區間 [l, r]；check(x) 為 false 記 '.'，true
+//   記 'o'
 // .....oooooo 找第一個 o（符合條件的最小值）
 int bsearch(int l, int r) {
   while (l < r) {

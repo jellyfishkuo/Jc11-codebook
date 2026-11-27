@@ -1,4 +1,5 @@
-// 用途：多維偏序計數（三維偏序、逆序對、動態 LIS）
+// 用途：多維偏序計數
+//   （三維偏序、逆序對、動態 LIS）
 // 第一維先排序，分治時用雙指針處理第二維，
 // 第三維用 BIT 統計，O(n log^2 n)
 #include <bits/stdc++.h>
@@ -16,12 +17,12 @@ Elem arr[maxn], tmp[maxn];
 int bit[maxn], res[maxn], N, max_val;
 
 void add(int idx, int val) {
-  for(;idx<=max_val;idx+=idx&-idx) 
+  for(;idx<=max_val;idx+=idx&-idx)
     bit[idx] += val;
 }
 int query(int idx) {
   int sum = 0;
-  for (; idx > 0; idx -= idx & -idx) 
+  for (; idx > 0; idx -= idx & -idx)
     sum += bit[idx];
   return sum;
 }
@@ -36,24 +37,24 @@ void cdq(int l, int r) {
   int i = l, j = mid + 1, k = l;
   while (i <= mid && j <= r) {
     if (arr[i].b <= arr[j].b) {
-      add(arr[i].c, arr[i].cnt); 
+      add(arr[i].c, arr[i].cnt);
       // 放入左側，更新 BIT 的第三維 c
       tmp[k++] = arr[i++];
     } else {
-      arr[j].ans += query(arr[j].c); 
+      arr[j].ans += query(arr[j].c);
       // 查詢左側有多少元素的 c 滿足條件
       tmp[k++] = arr[j++];
     }
   }
-  while (i <= mid) { 
-    add(arr[i].c, arr[i].cnt); 
+  while (i <= mid) {
+    add(arr[i].c, arr[i].cnt);
     tmp[k++] = arr[i++]; }
-  while (j <= r) { 
-    arr[j].ans += query(arr[j].c); 
+  while (j <= r) {
+    arr[j].ans += query(arr[j].c);
     tmp[k++] = arr[j++]; }
-  for (int idx = l; idx <= mid; idx++) 
-  add(arr[idx].c, -arr[idx].cnt); 
+  for (int idx = l; idx <= mid; idx++)
+  add(arr[idx].c, -arr[idx].cnt);
   // 還原 BIT
-  for (int idx = l; idx <= r; idx++) 
+  for (int idx = l; idx <= r; idx++)
     arr[idx] = tmp[idx];
 }

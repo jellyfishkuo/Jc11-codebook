@@ -8,24 +8,30 @@
         \input{ubuntu/gdb.tex}
     \subsection{GDB 指令}
         \input{ubuntu/Debug.tex}
-\clearpage
+\columnbreak
 
 \section{字串}
     \subsection{最長迴文子字串}
-        \lstinputlisting{字串/最長迴文子字串.cpp} 
+        \lstinputlisting{字串/最長迴文子字串.cpp}
     \subsection{Manacher}
-        \input{字串/manacher.tex} \columnbreak
+        \input{字串/manacher.tex}
     \subsection{KMP}
         \lstinputlisting{字串/KMP.cpp}
     \subsection{Z Algorithm}
-        \lstinputlisting{字串/Z_function.cpp}  \columnbreak
+        \lstinputlisting{字串/Z_function.cpp} \columnbreak
+    \subsection{字串 Hash}
+        \lstinputlisting{字串/StringHash.cpp}
     \subsection{Suffix Array}
         \input{字串/SA.tex}
-\clearpage
+    \subsection{後綴自動機 SAM}
+        \lstinputlisting{字串/SAM.cpp} \columnbreak
+    \subsection{最小表示法}
+        \lstinputlisting{字串/最小表示法.cpp}
+\columnbreak
 
 \section{math}
     \subsection{公式}
-        \input{math/公式.tex}
+        \input{math/公式.tex} \columnbreak
     \subsection{Rational}
         \lstinputlisting{math/Rational.cpp}
     \subsection{乘法逆元、組合數}
@@ -34,24 +40,32 @@
         \lstinputlisting{math/歐拉函數.cpp} \columnbreak
     \subsection{質數與因數}
         \lstinputlisting{math/質數與因數.cpp}
+    \subsection{線性篩 (phi, mu)}
+        \lstinputlisting{math/線性篩.cpp} \columnbreak
+    \subsection{質數判定 / 質因數分解}
+        \lstinputlisting{math/MillerRabin_PollardRho.cpp} \columnbreak
     \subsection{高斯消去}
         \input{math/Gaussian Elimination.tex}
     \subsection{Extended GCD}
         \input{math/ExtendedGCD.tex}
+    \subsection{exCRT / Lucas}
+        \lstinputlisting{math/exCRT_Lucas.cpp}
     \subsection{大步小步}
         \lstinputlisting{math/大步小步.cpp} \columnbreak
     \subsection{Pisano Period}
         \lstinputlisting{math/PisanoPeriod.cpp}
     \subsection{矩陣快速冪}
-        \lstinputlisting{math/矩陣快速冪.cpp} 
+        \lstinputlisting{math/矩陣快速冪.cpp}
     \subsection{康托展開}
-        \lstinputlisting{math/康托展開.cpp}
+        \lstinputlisting{math/康托展開.cpp} \columnbreak
+    \subsection{數論分塊}
+        \lstinputlisting{math/數論分塊.cpp}
+    \subsection{NTT}
+        \lstinputlisting{math/NTT.cpp}
     % \subsection{快速冪}
     %     \lstinputlisting{math/快速冪.cpp} 
     % \subsection{atan}
     %     \lstinputlisting{math/atan.cpp}
-\clearpage
-
 % \section{STL}
 %     % \subsection{deque}
 %     %     \lstinputlisting{STL/deque.cpp}
@@ -65,25 +79,24 @@
 %         \lstinputlisting{STL/multiset.cpp}
 %     \subsection{unordered\_set}
 %         \lstinputlisting{STL/unorderedset.cpp}
-    
 % \section{sort}
 %     \subsection{大數排序}
 %         \lstinputlisting{sort/bignumbersort.py}
+\columnbreak
 
-        
 \section{algorithm}
     \subsection{greedy}
-        \lstinputlisting{algorithm/greedy.cpp} \columnbreak
+        \lstinputlisting{algorithm/greedy.cpp}
     \subsection{JosephusProblem}
-        \lstinputlisting{algorithm/JosephusProblem.cpp}
+        \lstinputlisting{algorithm/JosephusProblem.cpp} \columnbreak
     \subsection{二分搜}
-        \lstinputlisting{algorithm/二分搜.cpp} \columnbreak
+        \lstinputlisting{algorithm/二分搜.cpp}
     \subsection{三分搜}
-        \lstinputlisting{algorithm/三分搜.cpp} \columnbreak
+        \lstinputlisting{algorithm/三分搜.cpp}
     \subsection{莫隊}
         \lstinputlisting{algorithm/Mo_s_algorithm.cpp}
     \subsection{二維偏序/CDQ分治}
-        \lstinputlisting{algorithm/二維偏序CDQ分治.cpp} \columnbreak
+        \lstinputlisting{algorithm/二維偏序CDQ分治.cpp}
     \subsection{Dancing Links}
         \lstinputlisting{algorithm/DLX.cpp}
     \subsection{差分}
@@ -94,35 +107,47 @@
     %     \lstinputlisting{algorithm/prefixsum.cpp}
     % \subsection{Nim Game}
     %     \lstinputlisting{algorithm/NimGame.cpp}
-\clearpage
+\columnbreak
 
 \section{Graph}
     \subsection{dijkstra}
-        \lstinputlisting{algorithm/dijkstra.cpp} \columnbreak
+        \lstinputlisting{algorithm/dijkstra.cpp}
     \subsection{SPFA}
-        \lstinputlisting{algorithm/SPFA.cpp} \columnbreak
+        \lstinputlisting{algorithm/SPFA.cpp}
+    \subsection{Floyd}
+        \lstinputlisting{algorithm/Floyd.cpp}
     \subsection{Astar}
         \lstinputlisting{algorithm/Astar.cpp}
+    \subsection{拓撲排序}
+        \lstinputlisting{algorithm/拓撲排序.cpp} \columnbreak
+    \subsection{歐拉路徑}
+        \lstinputlisting{algorithm/歐拉路徑.cpp}
     \subsection{SCC Kosaraju}
-        \lstinputlisting{algorithm/SCC_Kosaraju.cpp} \columnbreak
+        \lstinputlisting{algorithm/SCC_Kosaraju.cpp}
     \subsection{SCC Tarjan}
-        \lstinputlisting{algorithm/SCC_Tarjan.cpp} \columnbreak
+        \lstinputlisting{algorithm/SCC_Tarjan.cpp}
     \subsection{BCC 邊}
         \lstinputlisting{algorithm/BCC_邊.cpp} \columnbreak
     \subsection{BCC 點}
-        \lstinputlisting{algorithm/BCC_點.cpp} \columnbreak
+        \lstinputlisting{algorithm/BCC_點.cpp}
     \subsection{Articulation Points}
-        \lstinputlisting{algorithm/ArticulationPoints_Tarjan.cpp} \columnbreak
+        \lstinputlisting{algorithm/ArticulationPoints_Tarjan.cpp}
     \subsection{2-SAT(2-Satisfiability)}
         \lstinputlisting{algorithm/2-SAT(2-Satisfiability).cpp} \columnbreak
     \subsection{LCA倍增法}
         \lstinputlisting{algorithm/LCA倍增法.cpp} \columnbreak
     \subsection{LCA樹壓平RMQ}
-        \lstinputlisting{algorithm/LCA樹壓平RMQ.cpp} \columnbreak
+        \lstinputlisting{algorithm/LCA樹壓平RMQ.cpp}
     \subsection{LCA樹鍊剖分}
         \lstinputlisting{algorithm/LCA樹鍊剖分.cpp} \columnbreak
+    \subsection{樹重心}
+        \lstinputlisting{algorithm/樹重心.cpp}
+    \subsection{樹直徑}
+        \lstinputlisting{algorithm/樹直徑.cpp}
     \subsection{最小樹狀圖}
-        \lstinputlisting{algorithm/最小樹狀圖_無註解.cpp} \columnbreak
+        \lstinputlisting{algorithm/最小樹狀圖_無註解.cpp}
+    \subsection{DSU / Kruskal}
+        \lstinputlisting{algorithm/Kruskal_DSU.cpp}
     \subsection{MCMF}
         \lstinputlisting{algorithm/MCMF_無註解.cpp}
     \subsection{二分圖最大匹配}
@@ -133,57 +158,63 @@
         \lstinputlisting{algorithm/dinic.cpp} \columnbreak
     \subsection{Blossom Algorithm}
         \lstinputlisting{algorithm/blossom.cpp}
-\clearpage
+\columnbreak
 
 \section{DataStructure}
     \subsection{BIT}
         \lstinputlisting{DataStructure/BIT.cpp}
+    \subsection{ST 表}
+        \lstinputlisting{DataStructure/SparseTable.cpp} \columnbreak
     \subsection{帶權併查集}
-        \input{DataStructure/weightedDSU.tex} \columnbreak
+        \input{DataStructure/weightedDSU.tex}
     \subsection{Trie}
-        \lstinputlisting{DataStructure/Trie.cpp} \columnbreak
+        \lstinputlisting{DataStructure/Trie.cpp}
     \subsection{AC Trie}
-        \lstinputlisting{DataStructure/AC_Trie.cpp} \columnbreak
+        \lstinputlisting{DataStructure/AC_Trie.cpp}
     \subsection{線段樹1D}
-        \lstinputlisting{DataStructure/SegmentTree1D.cpp} \columnbreak
+        \lstinputlisting{DataStructure/SegmentTree1D.cpp}
     \subsection{線段樹2D}
-        \lstinputlisting{DataStructure/SegmentTree2D.cpp} \columnbreak
+        \lstinputlisting{DataStructure/SegmentTree2D.cpp}
     \subsection{權值線段樹}
-        \lstinputlisting{DataStructure/WeightSegmentTree.cpp} \columnbreak
+        \lstinputlisting{DataStructure/WeightSegmentTree.cpp}
     \subsection{ChthollyTree}
-        \lstinputlisting{DataStructure/ChthollyTree.cpp} 
+        \lstinputlisting{DataStructure/ChthollyTree.cpp} \columnbreak
+    \subsection{Treap}
+        \lstinputlisting{DataStructure/Treap.cpp} \columnbreak
     \subsection{單調隊列}
-        \lstinputlisting{DataStructure/monotonicqueue.cpp} \columnbreak
+        \lstinputlisting{DataStructure/monotonicqueue.cpp}
     \subsection{基礎線段樹（開點 / 區間乘加 / 雙懶標）}
-        \lstinputlisting{DataStructure/基礎線段樹（開點區間乘加雙懶標）.cpp} \columnbreak
+        \lstinputlisting{DataStructure/基礎線段樹（開點區間乘加雙懶標）.cpp}
+    \subsection{李超線段樹}
+        \lstinputlisting{DataStructure/李超線段樹.cpp} \columnbreak
     \subsection{主席樹}
         \lstinputlisting{DataStructure/PersistentSegmentTree.cpp}
-\clearpage
-        
+\columnbreak
+
 \section{Geometry}
     \subsection{公式}
         \input{Geometry/公式.tex}
     \subsection{Template}
         \input{Geometry/template.tex}
     \subsection{旋轉卡尺}
-        \lstinputlisting{Geometry/rotating_calipers.cpp}
+        \lstinputlisting{Geometry/rotating_calipers.cpp} \columnbreak
     \subsection{半平面相交}
         \input{Geometry/halfplane_intersection.tex}
     \subsection{Polygon}
-        \lstinputlisting{Geometry/polygon.cpp} \columnbreak
-        \subsection{凸包}
-        \input{Geometry/convex_hull.tex}
-        \subsection{最小圓覆蓋}
-        \lstinputlisting{Geometry/MEC.cpp}
-        \subsection{交點、距離}
-            \lstinputlisting{Geometry/intersection-distance.cpp}
-\clearpage
+        \lstinputlisting{Geometry/polygon.cpp}
+    \subsection{凸包}
+        \input{Geometry/convex_hull.tex} \columnbreak
+    \subsection{最近點對}
+        \lstinputlisting{Geometry/最近點對.cpp}
+    \subsection{最小圓覆蓋}
+        \lstinputlisting{Geometry/MEC.cpp} \columnbreak
+    \subsection{交點、距離}
+        \lstinputlisting{Geometry/intersection-distance.cpp}
+\columnbreak
 
 \section{DP}
     \subsection{背包}
         \input{DP/背包.tex} \columnbreak
-    % \subsection{以價值為主的背包}
-    %     \lstinputlisting{DP/以價值為主的背包.cpp}
     \subsection{Range DP}
         \lstinputlisting{DP/RangeDP.cpp}
     \subsection{Deque最大差距}
@@ -201,17 +232,17 @@
     \subsection{TreeDP reroot}
         \lstinputlisting{DP/TreeDP_reroot_無註解.cpp} \columnbreak
     \subsection{WeightedLIS}
-        \lstinputlisting{DP/WeightedLIS_無註解.cpp} \columnbreak
+        \lstinputlisting{DP/WeightedLIS_無註解.cpp}
     \subsection{數位 DP}
-        \lstinputlisting{DP/DigitDP.cpp} \columnbreak
+        \lstinputlisting{DP/DigitDP.cpp}
     \subsection{狀態壓縮 DP (Bitmask DP / 輪廓線 DP)}
         \lstinputlisting{DP/狀態壓縮DP(BitmaskDP輪廓線DP).cpp}
-\clearpage
-
+    % \subsection{以價值為主的背包}
+    %     \lstinputlisting{DP/以價值為主的背包.cpp}
 % \section{DP List}                   % 改到外面用 1 column
 %     \lstinputlisting{DP/dplist.cpp}
-    
-
 % \section{Section2}
 %     \subsection{thm}
 %         \input{section2/thm.tex}
+\clearpage
+

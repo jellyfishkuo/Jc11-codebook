@@ -1,4 +1,6 @@
-// BIT（樹狀數組），index 0-based，單點修改、前綴和 O(log n)
+// BIT（樹狀數組），index 0-based
+// 單點修改、前綴和
+//   O(log n)
 template <class T> class BIT {
 private:
   int size;

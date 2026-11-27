@@ -4,7 +4,7 @@
 int q[maxn], a[maxn];
 int n, k;
 // 求最小值：維護遞增隊列，隊首即答案
-void getmin() {  
+void getmin() {
   int head=0, tail=0;
   for(int i=1;i<k;i++) {
     while(head<=tail&&a[q[tail]]>=a[i])tail--;
@@ -19,7 +19,7 @@ void getmin() {
   cout<<endl;
 }
 // 求最大值：同理
-void getmax() {  
+void getmax() {
   int head=0,tail=0;
   for(int i=1;i<k;i++) {
     while(head<=tail&&a[q[tail]]<=a[i])tail--;

@@ -3,7 +3,8 @@
 //   B^(xm+y) ≡ N  =>  B^y ≡ N * (B^-m)^x
 // 小步：先存 B^0 ~ B^(m-1) 到 map
 // 大步：枚舉 x，查 N*(B^-m)^x 是否在 map 中
-// 複雜度 O(√P log √P)，用 unordered_map 為 O(√P)
+// 複雜度 O(√P log √P)，用 unordered_map 為
+//   O(√P)
 // 回傳最小的 L，無解回傳 -1（P 需為質數）
 using LL = long long;
 LL B, N, P;

@@ -1,5 +1,7 @@
-// Dinic 最大流 O(V^2 E)，二分圖匹配時 O(E sqrt V)
-// init() 後 addEdge(s, t, cap)，dinic() 回傳 S->T 最大流
+// Dinic 最大流 O(V^2 E)，二分圖匹配時 O(E sqrt
+//   V)
+// init() 後 addEdge(s, t, cap)，dinic() 回傳
+//   S->T 最大流
 const int maxn = 1e5 + 10;
 const int inf = 0x3f3f3f3f;
 struct Edge { int s, t, cap, flow; };
@@ -39,10 +41,12 @@ bool bfs() {
 int dfs(int cur, int lim) {
  if(cur==T || lim<=0) return lim;
  int result = 0;
- for(int& i=dfs_idx[cur]; i<G[cur].size() && lim>0; i++) {
+ for(int& i=dfs_idx[cur]; i<G[cur].size() &&
+     lim>0; i++) {
   Edge& e = E[G[cur][i]];
   if(level[e.s]+1 != level[e.t]) continue;
-  int flow = dfs(e.t, min(lim, e.cap-e.flow));
+  int flow = dfs(e.t,
+      min(lim, e.cap-e.flow));
   if(flow <= 0) continue;
   e.flow += flow;
   result += flow;

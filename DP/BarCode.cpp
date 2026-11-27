@@ -6,16 +6,19 @@ long long dfs(int n, int k) {
   if (k == 1) {
     return (n <= M);
   }
-  if (dp[n][k] != -1) 
+  if (dp[n][k] != -1)
     return dp[n][k];
   long long result = 0;
-  for (int i = 1; i < min(M + 1, n); ++i) { // 留給後面的 bar 至少 1 個
+  // 留給後面的 bar 至少 1 個
+  for (int i = 1; i < min(M + 1, n); ++i) {
     result += dfs(n - i, k - 1);
   }
   return dp[n][k] = result;
 }
 int main() {
-  while (scanf("%d %d %d", &N, &K, &M) != EOF) {
+  while
+      (scanf("%d %d %d", &N, &K,
+          &M) != EOF) {
     memset(dp, -1, sizeof(dp));
     printf("%lld\n", dfs(N, K));
   }

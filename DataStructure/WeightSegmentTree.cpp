@@ -24,7 +24,8 @@ int query(int index, int l, int r, int k) {
   if (k <= st[index*2])
     return query(index*2, l, mid, k);
   else
-    return query(index*2 + 1, mid + 1, r, k - st[index*2]);
+    return query(index*2 + 1, mid + 1, r, k -
+        st[index*2]);
 }
 int main() {
   int t;
@@ -44,9 +45,11 @@ int main() {
       cin >> getArr[i];
     // 離散化（m == 0 時也要能處理）
     if (m) sort(id + 1, id + m + 1);
-    int stSize = unique(id + 1, id + m + 1) - (id + 1);
+    int stSize = unique(id + 1, id + m +
+        1) - (id + 1);
     for (int i = 1; i <= m; ++i) {
-      nums[i] = lower_bound(id + 1, id + stSize + 1, nums[i]) - id;
+      nums[i] = lower_bound(id + 1, id +
+          stSize + 1, nums[i]) - id;
     }
     int addCount = 0, getCount = 0;
     int k = 1;

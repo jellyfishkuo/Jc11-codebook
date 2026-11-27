@@ -1,4 +1,5 @@
-// Dancing Links：精確覆蓋（選若干列，使每一行恰被覆蓋一次）
+// Dancing Links：精確覆蓋
+// 選若干列，使每一行恰好被覆蓋一次
 struct DLX {
   int seq, resSize;
   int col[maxn], row[maxn];
@@ -17,10 +18,13 @@ struct DLX {
   }
   void insert(int r, int c) {
     row[++seq]=r, col[seq]=c, ++colSize[c];
-    U[seq]=c, D[seq]=D[c], U[D[c]]=seq, D[c]=seq;
+    U[seq]=c, D[seq]=D[c],
+        U[D[c]]=seq, D[c]=seq;
     if(rowHead[r]) {
-      L[seq]=rowHead[r], R[seq]=R[rowHead[r]];
-      L[R[rowHead[r]]]=seq, R[rowHead[r]]=seq;
+      L[seq]=rowHead[r],
+          R[seq]=R[rowHead[r]];
+      L[R[rowHead[r]]]=seq,
+          R[rowHead[r]]=seq;
     } else {
       rowHead[r] = L[seq] = R[seq] = seq;
     }
@@ -44,7 +48,8 @@ struct DLX {
     }
     L[R[c]] = R[L[c]] = c;
   }
-  bool dfs(int idx=0) {   // 版本一：找到任一解就回傳
+  // 版本一：找到任一解就回傳
+  bool dfs(int idx=0) {
     if(R[0] == 0) {
       resSize = idx;
       return true;
@@ -65,9 +70,11 @@ struct DLX {
     recover(c);
     return false;
   }
-  void dfs(int idx=0) {   // 版本二：求最少要選幾列
+  // 版本二：求最少要選幾列
+  void dfs(int idx=0) {
     if(R[0] == 0) {
-      resSize = min(resSize, idx); // resSize 要先設成很大
+      // resSize 要先設成很大
+      resSize = min(resSize, idx);
       return;
     }
     int c = R[0];

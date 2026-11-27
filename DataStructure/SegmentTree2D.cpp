@@ -6,23 +6,36 @@ void modifyY(int index, int l, int r,int val,
   int yPos, int xIndex, bool xIsLeaf) {
   if (l == r) {
     if (xIsLeaf) {
-      maxST[xIndex][index] = minST[xIndex][index] = val;
+      maxST[xIndex][index] =
+          minST[xIndex][index] = val;
       return;
     }
-    maxST[xIndex][index] = max(maxST[xIndex*2][index], maxST[xIndex*2 + 1][index]);
-    minST[xIndex][index] = min(minST[xIndex*2][index], minST[xIndex*2 + 1][index]);
+    maxST[xIndex][index] =
+        max(maxST[xIndex*2][index],
+        maxST[xIndex*2 + 1][index]);
+    minST[xIndex][index] =
+        min(minST[xIndex*2][index],
+        minST[xIndex*2 + 1][index]);
   }
   else {
     int mid = (l + r) / 2;
     if (yPos <= mid)
-      modifyY(index*2, l, mid, val, yPos, xIndex, xIsLeaf);
+      modifyY(index*2, l, mid, val, yPos,
+          xIndex, xIsLeaf);
     else
-      modifyY(index*2 + 1, mid + 1, r, val, yPos, xIndex, xIsLeaf);
-    maxST[xIndex][index] = max(maxST[xIndex][index*2], maxST[xIndex][index*2 + 1]);
-    minST[xIndex][index] = min(minST[xIndex][index*2], minST[xIndex][index*2 + 1]);
+      modifyY(index*2 + 1, mid + 1, r, val,
+          yPos, xIndex, xIsLeaf);
+    maxST[xIndex][index] =
+        max(maxST[xIndex][index*2],
+        maxST[xIndex][index*2 + 1]);
+    minST[xIndex][index] =
+        min(minST[xIndex][index*2],
+        minST[xIndex][index*2 + 1]);
   }
 }
-void modifyX(int index, int l, int r, int val, int xPos, int yPos) {
+void modifyX(int index, int l,
+    int r, int val,
+    int xPos, int yPos) {
   if (l == r) {
     modifyY(1, 1, N, val, yPos, index, true);
   }
@@ -31,7 +44,8 @@ void modifyX(int index, int l, int r, int val, int xPos, int yPos) {
     if (xPos <= mid)
       modifyX(index*2,l,mid,val,xPos,yPos);
     else
-      modifyX(index*2 + 1, mid + 1, r, val, xPos, yPos);
+      modifyX(index*2 + 1, mid + 1, r, val,
+          xPos, yPos);
     modifyY(1, 1, N, val, yPos, index,false);
   }
 }
@@ -44,21 +58,27 @@ void queryY(int index, int l, int r,int yql,
   else {
     int mid = (l + r) / 2;
     if (yql <= mid)
-      queryY(index*2, l, mid, yql, yqr, xIndex, vmax, vmin);
+      queryY(index*2, l, mid, yql, yqr,
+          xIndex, vmax, vmin);
     if (mid < yqr)
-      queryY(index*2 + 1, mid + 1, r, yql, yqr, xIndex, vmax, vmin);
+      queryY(index*2 + 1, mid + 1, r, yql,
+          yqr, xIndex, vmax, vmin);
   }
 }
-void queryX(int index, int l, int r, int xql, int xqr, int yql, int yqr, int& vmax, int& vmin) {
+void queryX(int index, int l, int r, int xql,
+    int xqr, int yql, int yqr, int& vmax,
+    int& vmin) {
   if (xql <= l && r <= xqr) {
     queryY(1,1,N,yql,yqr,index,vmax,vmin);
   }
   else {
     int mid = (l + r) / 2;
     if (xql <= mid)
-      queryX(index*2, l, mid, xql, xqr, yql, yqr, vmax, vmin);
+      queryX(index*2, l, mid, xql, xqr, yql,
+          yqr, vmax, vmin);
     if (mid < xqr)
-      queryX(index*2 + 1, mid + 1, r, xql, xqr, yql, yqr, vmax, vmin);
+      queryX(index*2 + 1, mid + 1, r, xql,
+          xqr, yql, yqr, vmax, vmin);
   }
 }
 int main() {
@@ -79,10 +99,12 @@ int main() {
       getchar(); // 吃掉換行
       scanf("%c", &op);
       if (op == 'q') {
-        scanf("%d %d %d %d", &xql, &yql, &xqr, &yqr);
+        scanf("%d %d %d %d", &xql, &yql,
+            &xqr, &yqr);
         vmax = -0x3f3f3f3f;
         vmin =  0x3f3f3f3f;
-        queryX(1, 1, N, xql, xqr, yql, yqr, vmax, vmin);
+        queryX(1, 1, N, xql, xqr, yql, yqr,
+            vmax, vmin);
         printf("%d %d\n", vmax, vmin);
       }
       else {

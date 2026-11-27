@@ -1,18 +1,22 @@
 // 換根 DP：求每個點到其他所有點的距離和 O(n)
 class Solution  {
 public:
-  vector<int> sumOfDistancesInTree(int n, vector<vector<int>>& edges)  {
+  vector<int> sumOfDistancesInTree(int n,
+      vector<vector<int>>& edges)  {
     this->res.assign(n, 0);
     G.assign(n + 5, vector<int>());
     for (vector<int>& edge: edges) {
       G[edge[0]].emplace_back(edge[1]);
       G[edge[1]].emplace_back(edge[0]);
     }
-    memset(this->visited, 0, sizeof(this->visited));
+    memset(this->visited, 0,
+        sizeof(this->visited));
     this->dfs(0);
-    memset(this->visited, 0, sizeof(this->visited));
+    memset(this->visited, 0,
+        sizeof(this->visited));
     this->res[0] = this->dfs2(0, 0);
-    memset(this->visited, 0, sizeof(this->visited));
+    memset(this->visited, 0,
+        sizeof(this->visited));
     this->dfs3(0, n);
     return this->res;
   }
@@ -46,7 +50,8 @@ private:
     this->visited[u] = true;
     for (int v: this->G[u]) {
       if (!visited[v]) {
-        this->res[v] = this->res[u] + n - 2 * this->subtreeSize[v];
+        this->res[v] = this->res[u] + n - 2 *
+            this->subtreeSize[v];
         this->dfs3(v, n);
       }
     }

@@ -6,7 +6,8 @@ const char minc = ' ';      // 首個 ASCII
 
 int trie[maxn*maxl][maxc];  // 原字典樹
 int val[maxn*maxl];         // 結尾的單字編號
-int cnt[maxn*maxl];         // 結尾的單字重複個數
+// 結尾的單字重複個數
+int cnt[maxn*maxl];
 int fail[maxn*maxl];        // failure link
 bool vis[maxn*maxl];        // 同一單字只算一次
 

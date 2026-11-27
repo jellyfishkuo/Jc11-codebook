@@ -1,16 +1,20 @@
 /* 莫隊 O(N sqrt N)
   例題：詢問 [l, r] 內有幾對 x<=y 使區間 XOR 為 k
-  用前綴 XOR：[x, y] 的 XOR = prefix[y] ^ prefix[x-1]
+  用前綴 XOR：[x, y] 的 XOR =
+    prefix[y] ^ prefix[x-1]
   維護 cnt[v] = 目前區間內 prefix 值為 v 的個數，
   區間左右端點各移動一格都是 O(1) 轉移
 */
 #define maxn 100005
-int prefix[maxn];      // prefix[i] = [1, i] 的 XOR
-long long cnt[1 << 20]; // 值域 < 2^20 (log2(1e6) ≈ 19.9)
+// prefix[i] = [1, i] 的 XOR
+int prefix[maxn];
+// 值域 < 2^20 (log2(1e6) ≈ 19.9)
+long long cnt[1 << 20];
 int sqrtQ;             // 塊大小 sqrt(n)
 struct Query {
   int l, r, id;
-  bool operator < (const Query& other) const {
+  bool operator < (const Query&
+      other) const {
     if (this->l / sqrtQ != other.l / sqrtQ)
       return this->l < other.l;
     // 奇偶塊交替排序（優化常數）
@@ -40,8 +44,10 @@ int main() {
     prefix[i] ^= prefix[i - 1];
   }
   for (int i = 1; i <= m; ++i) {
-    scanf("%d %d", &querys[i].l, &querys[i].r);
-    // 前綴 XOR：問 [l, r] 等於在 prefix 上問 [l-1, r]
+    scanf("%d %d", &querys[i].l,
+        &querys[i].r);
+    // 前綴 XOR：問 [l, r] 等於在 prefix 上問
+    //   [l-1, r]
     --querys[i].l;
     querys[i].id = i;
   }

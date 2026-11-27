@@ -5,7 +5,9 @@ constexpr int N = 5e5 + 5, M = 2e6 + 5;
 int n, m, ans;
 int tot = 1, hd[N];
 struct edge {int to, nt;} e[M << 1];
-void add(int u, int v) {e[++tot].to = v, e[tot].nt = hd[u], hd[u] = tot;}
+void add(int u, int v)
+    {e[++tot].to = v, e[tot].nt = hd[u],
+    hd[u] = tot;}
 void uadd(int u, int v) {add(u,v),add(v,u);}
 bool bz[M << 1];
 int bcc_cnt, dfn[N], low[N], vis_bcc[N];

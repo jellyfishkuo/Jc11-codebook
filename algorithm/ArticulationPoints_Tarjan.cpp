@@ -2,7 +2,7 @@ vector<vector<int>> G;
 int N, timer;
 bool visited[105];
 int dfn[105]; // DFS 序（第一次拜訪時間）
-int low[105]; 
+int low[105];
 // 不經過父邊能回到的最小 dfn
 int res;
 // 割點數量

@@ -28,12 +28,12 @@ int main(){
       r[i]=ex(i,i);
       center=i;
       mx=i+r[i]-1;
-    } 
+    }
     else if(r[ii]==len){
       r[i]=len+ex(i-len,i+len);
       center=i;
       mx=i+r[i]-1;
-    } 
+    }
     else r[i]=min(r[ii],len);
     ans=max(ans,r[i]);
   }

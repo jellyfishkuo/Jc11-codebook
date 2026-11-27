@@ -21,7 +21,8 @@ void addEdge(int u,int v,int cap,int cost) {
   G[v].emplace_back(m - 1);
 }
 // 用 SPFA 找費用最短的增廣路，沿路推流
-bool SPFA(long long& maxFlow, long long& minCost) {
+bool SPFA(long long& maxFlow, long
+    long& minCost) {
   // memset(outFlow, 0x3f, sizeof(outFlow));
   memset(dis, 0x3f, sizeof(dis));
   memset(inqueue, false, sizeof(inqueue));
@@ -36,11 +37,11 @@ bool SPFA(long long& maxFlow, long long& minCost) {
     inqueue[u] = false;
     for (const int edgeIndex: G[u]) {
       const Edge& edge = edges[edgeIndex];
-      if ((edge.cap > edge.flow) && 
+      if ((edge.cap > edge.flow) &&
         (dis[edge.v] > dis[u] + edge.cost)) {
         dis[edge.v] = dis[u] + edge.cost;
         parent[edge.v] = edgeIndex;
-        outFlow[edge.v] = min(outFlow[u], 
+        outFlow[edge.v] = min(outFlow[u],
           (long long)(edge.cap - edge.flow));
         if (!inqueue[edge.v]) {
           q.push(edge.v);
@@ -83,7 +84,9 @@ int main() {
     for (int i = 1; i <= M; ++i) {
       int produceCost, produceMax,
           sellPrice, sellMax, inventoryMonth;
-      scanf("%d %d %d %d %d", &produceCost, &produceMax, &sellPrice, &sellMax, &inventoryMonth);
+      scanf("%d %d %d %d %d", &produceCost,
+          &produceMax, &sellPrice, &sellMax,
+          &inventoryMonth);
       addEdge(s, i, produceMax, produceCost);
       addEdge(M + i, t, sellMax, -sellPrice);
       for (int j=0; j<=inventoryMonth; ++j) {
