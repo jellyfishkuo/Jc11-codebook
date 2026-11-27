@@ -8,7 +8,7 @@ void getPrimes(){
   isPrime[0]=isPrime[1]=false;
   for(int i=2;i<MAXN;i++){
     if(isPrime[i]) p[pSize++]=i;
-    for(int j=0;j<pSize&&i*p[j]<=MAXN;++j){
+    for(int j=0;j<pSize&&i*p[j]<MAXN;++j){
       isPrime[i*p[j]]=false;
       if(i%p[j]==0) break;
     }

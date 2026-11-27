@@ -38,7 +38,7 @@ int main(){
   for(int i=1;i<=n;++i) cin>>a[i];
   int i=1,ans=0;
   while(i<=n){
-    int R=min(i+r-1,n),L=max(i-r+1,0)
+    int R=min(i+r-1,n),L=max(i-r+1,1);
     int nextR=-1;
     for(int j=R;j>=L;--j){
       if(a[j]){
