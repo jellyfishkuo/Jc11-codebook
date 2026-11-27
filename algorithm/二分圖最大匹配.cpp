@@ -5,23 +5,23 @@ vector<vector<int>> G;
 bool used[505];
 int p[505];
 bool match(int i) {
-    for (int j: G[i]) {
-        if (!used[j]) {
-            used[j] = true;
-            if (p[j] == -1 || match(p[j])) {
-                p[j] = i;
-                return true;
-            }
-        }
+  for (int j: G[i]) {
+    if (!used[j]) {
+      used[j] = true;
+      if (p[j] == -1 || match(p[j])) {
+        p[j] = i;
+        return true;
+      }
     }
-    return false;
+  }
+  return false;
 }
 void maxMatch(int n) {
-    memset(p, -1, sizeof(p));
-    int res = 0;
-    for (int i = 0; i < boys.size(); ++i) {
-        memset(used, false, sizeof(used));
-        if (match(i)) ++res;
-    }
-    cout << n - res << '\n';
+  memset(p, -1, sizeof(p));
+  int res = 0;
+  for (int i = 0; i < boys.size(); ++i) {
+    memset(used, false, sizeof(used));
+    if (match(i)) ++res;
+  }
+  cout << n - res << '\n';
 }

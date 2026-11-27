@@ -10,17 +10,17 @@ b[r+1] -= v; (b[r+1~n] 減去v (b[r] 仍保留v) )
 int a[1000], b[1000];
 // a: 前綴和數列, b: 差分數列
 int main(){
-    int n, l, r, v;
-    cin >> n;
-    for(int i=1; i<=n; i++){
-        cin >> a[i];
-        b[i] = a[i] - a[i-1]; //建構差分數列
-    }
-    cin >> l >> r >> v;
-    b[l] += v;
-    b[r+1] -= v;
-    for(int i=1; i<=n; i++){
-        b[i] += b[i-1];
-        cout << b[i] << ' ';
-    }
+  int n, l, r, v;
+  cin >> n;
+  for(int i=1; i<=n; i++){
+    cin >> a[i];
+    b[i] = a[i] - a[i-1]; //建構差分數列
+  }
+  cin >> l >> r >> v;
+  b[l] += v;
+  b[r+1] -= v;
+  for(int i=1; i<=n; i++){
+    b[i] += b[i-1];
+    cout << b[i] << ' ';
+  }
 }

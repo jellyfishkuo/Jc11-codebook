@@ -7,24 +7,24 @@
 扣除高位數的影響較扣除低位數的大。
 //code
 int main(){
-    string s;
-    int k;
-    cin>>s>>k;
-    for(int i=0;i<k;++i){
-        if((int)s.size()==0) break;
-        int pos =(int)s.size()-1;
-        for(int j=0;j<(int)s.size()-1;++j){
-            if(s[j]>s[j+1]){
-                pos=j;
-                break;
-            }
-        }
-        s.erase(pos,1);
+  string s;
+  int k;
+  cin>>s>>k;
+  for(int i=0;i<k;++i){
+    if((int)s.size()==0) break;
+    int pos =(int)s.size()-1;
+    for(int j=0;j<(int)s.size()-1;++j){
+      if(s[j]>s[j+1]){
+        pos=j;
+        break;
+      }
     }
-    while((int)s.size()>0&&s[0]=='0')
-        s.erase(0,1);
-    if((int)s.size()) cout<<s<<'\n';
-    else cout<<0<<'\n';
+    s.erase(pos,1);
+  }
+  while((int)s.size()>0&&s[0]=='0')
+    s.erase(0,1);
+  if((int)s.size()) cout<<s<<'\n';
+  else cout<<0<<'\n';
 }
 最小區間覆蓋長度
 //problem
@@ -44,28 +44,28 @@ int main(){
 更新已加熱範圍，重複上述動作繼續尋找加熱器。
 //code
 int main(){
-    int n, r;
-    int a[1005];
-    cin>>n>>r;
-    for(int i=1;i<=n;++i) cin>>a[i];
-    int i=1,ans=0;
-    while(i<=n){
-        int R=min(i+r-1,n),L=max(i-r+1,0)
-        int nextR=-1;
-        for(int j=R;j>=L;--j){
-            if(a[j]){
-                nextR=j;
-                break;
-            }
-        }
-        if(nextR==-1){
-            ans=-1;
-            break;
-        }
-        ++ans;
-        i=nextR+r;
+  int n, r;
+  int a[1005];
+  cin>>n>>r;
+  for(int i=1;i<=n;++i) cin>>a[i];
+  int i=1,ans=0;
+  while(i<=n){
+    int R=min(i+r-1,n),L=max(i-r+1,0)
+    int nextR=-1;
+    for(int j=R;j>=L;--j){
+      if(a[j]){
+        nextR=j;
+        break;
+      }
     }
-    cout<<ans<<'\n';
+    if(nextR==-1){
+      ans=-1;
+      break;
+    }
+    ++ans;
+    i=nextR+r;
+  }
+  cout<<ans<<'\n';
 }
 最多不重疊區間
 //problem
@@ -76,29 +76,29 @@ int main(){
 每次取到一個不重疊的線段，答案 +1。
 //code
 struct Line{
-    int L,R;
-    bool operator<(const Line &rhs)const{
-        return R<rhs.R; 
-    }
+  int L,R;
+  bool operator<(const Line &rhs)const{
+    return R<rhs.R; 
+  }
 };
 int main(){
-    int t;
-    cin>>t;
-    Line a[30];
-    while(t--){
-        int n=0;
-        while(cin>>a[n].L>>a[n].R, a[n].L||a[n].R)
-            ++n;
-        sort(a,a+n);
-        int ans=1,R=a[0].R;
-        for(int i=1;i<n;i++){
-            if(a[i].L>=R){
-                ++ans;
-                R=a[i].R;
-            }
-        }
-        cout<<ans<<'\n';
+  int t;
+  cin>>t;
+  Line a[30];
+  while(t--){
+    int n=0;
+    while(cin>>a[n].L>>a[n].R, a[n].L||a[n].R)
+      ++n;
+    sort(a,a+n);
+    int ans=1,R=a[0].R;
+    for(int i=1;i<n;i++){
+      if(a[i].L>=R){
+        ++ans;
+        R=a[i].R;
+      }
     }
+    cout<<ans<<'\n';
+  }
 }
 最小化最大延遲問題
 //problem
@@ -110,24 +110,24 @@ int main(){
 按照到期時間從早到晚處理。
 //code
 struct Work{
-    int t, d;
-    bool operator<(const Work &rhs)const{
-        return d<rhs.d;
-    }
+  int t, d;
+  bool operator<(const Work &rhs)const{
+    return d<rhs.d;
+  }
 };
 int main(){
-    int n;
-    Work a[10000];
-    cin>>n;
-    for(int i=0;i<n;++i)
-        cin>>a[i].t>>a[i].d;
-    sort(a,a+n);
-    int maxL=0,sumT=0;
-    for(int i=0;i<n;++i){
-        sumT+=a[i].t;
-        maxL=max(maxL,sumT-a[i].d);
-    }
-    cout<<maxL<<'\n';
+  int n;
+  Work a[10000];
+  cin>>n;
+  for(int i=0;i<n;++i)
+    cin>>a[i].t>>a[i].d;
+  sort(a,a+n);
+  int maxL=0,sumT=0;
+  for(int i=0;i<n;++i){
+    sumT+=a[i].t;
+    maxL=max(maxL,sumT-a[i].d);
+  }
+  cout<<maxL<<'\n';
 }
 最少延遲數量問題
 //problem
@@ -149,30 +149,30 @@ int main(){
 多少工作不延期 → 可以疊幾隻烏龜
 //code
 struct Work{
-    int t, d;
-    bool operator<(const Work &rhs)const{ 
-        return d<rhs.d; 
-        }
+  int t, d;
+  bool operator<(const Work &rhs)const{ 
+    return d<rhs.d; 
+    }
 };
 int main(){
-    int n=0;
-    Work a[10000];
-    priority_queue<int> pq;
-    while(cin>>a[n].t>>a[n].d)
-        ++n;
-    sort(a,a+n);
-    int sumT=0,ans=n;
-    for(int i=0;i<n;++i){
-        pq.push(a[i].t);
-        sumT+=a[i].t;
-        if(a[i].d<sumT){
-            int x=pq.top();
-            pq.pop();
-            sumT-=x;
-            --ans;
-        }   
-    }
-    cout<<ans<<'\n';
+  int n=0;
+  Work a[10000];
+  priority_queue<int> pq;
+  while(cin>>a[n].t>>a[n].d)
+    ++n;
+  sort(a,a+n);
+  int sumT=0,ans=n;
+  for(int i=0;i<n;++i){
+    pq.push(a[i].t);
+    sumT+=a[i].t;
+    if(a[i].d<sumT){
+      int x=pq.top();
+      pq.pop();
+      sumT-=x;
+      --ans;
+    }   
+  }
+  cout<<ans<<'\n';
 }
 
 任務調度問題
@@ -193,30 +193,30 @@ int main(){
 和上題相似，這題變成依照獎勵由大到小排序。
 //code
 struct Work{
-    int d,p;
-    bool operator<(const Work &rhs)const{ 
-        return p>rhs.p; 
-        }
+  int d,p;
+  bool operator<(const Work &rhs)const{ 
+    return p>rhs.p; 
+    }
 };
 int main(){
-    int n;
-    Work a[100005];
-    bitset<100005> ok;
-    while(cin>>n){
-        ok.reset();
-        for(int i=0;i<n;++i)
-            cin>>a[i].d>>a[i].p;
-        sort(a,a+n);
-        int ans=0;
-        for(int i=0;i<n;++i){
-            int j=a[i].d;
-            while(j--)
-                if(!ok[j]){
-                    ans+=a[i].p;
-                    ok[j]=true;
-                    break;
-                }
+  int n;
+  Work a[100005];
+  bitset<100005> ok;
+  while(cin>>n){
+    ok.reset();
+    for(int i=0;i<n;++i)
+      cin>>a[i].d>>a[i].p;
+    sort(a,a+n);
+    int ans=0;
+    for(int i=0;i<n;++i){
+      int j=a[i].d;
+      while(j--)
+        if(!ok[j]){
+          ans+=a[i].p;
+          ok[j]=true;
+          break;
         }
-        cout<<ans<<'\n';
     }
+    cout<<ans<<'\n';
+  }
 }

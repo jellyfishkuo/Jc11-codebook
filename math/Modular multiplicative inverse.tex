@@ -58,7 +58,7 @@ void build() {
     }
     return res;
   };
-  
+
   for(int x=2; x<maxn; x++) {
     fact[x] = (ll)x * fact[x-1] % mod;
     invFact[x] = qpow(fact[x], mod-2);

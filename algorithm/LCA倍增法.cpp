@@ -49,15 +49,15 @@ long long lca(int x, int y) {
   return res;
 }
 int main() {
-	int n, q;
-	while (~scanf("%d", &n) && n) {
-		int v, w;
-		G.assign(n + 5, vector<Edge>());
+  int n, q;
+  while (~scanf("%d", &n) && n) {
+    int v, w;
+    G.assign(n + 5, vector<Edge>());
     for (int i = 1; i <= n - 1; ++i) {
-			scanf("%d %d", &v, &w);
-			G[i + 1].push_back({i + 1, v + 1, w});
-			G[v + 1].push_back({v + 1, i + 1, w});
-		}
+      scanf("%d %d", &v, &w);
+      G[i + 1].push_back({i + 1, v + 1, w});
+      G[v + 1].push_back({v + 1, i + 1, w});
+    }
     dfs(1, 0);
     scanf("%d", &q);
     int u;
@@ -65,5 +65,5 @@ int main() {
       scanf("%d %d", &u, &v);
       printf("%lld%c", lca(u + 1, v + 1), (q) ? ' ' : '\n');
     }
-	}
+  }
 }
